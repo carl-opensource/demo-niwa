@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Niwa · Giardino giapponese con cucina (demo)</title>
+<meta name="description" content="Proposta di restyling del sito del Ristorante Niwa, Cologno Monzese. Demo non ufficiale realizzata da CarlHost.">
+<meta name="theme-color" content="#070A08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070A08; --bg-2:#0C110E; --card:#111813; --card-2:#18211B;
+  --fg:#fff; --fg-2:rgb(255 255 255/.66); --fg-3:rgb(255 255 255/.45);
+  --line:rgb(255 255 255/.09); --line-2:rgb(255 255 255/.16);
+  --accent:#E8452C; --accent-2:#FF6A4D;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--bg)}
+body{font:400 17px/1.65 Outfit,system-ui,sans-serif;color:var(--fg-2);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Shippori Mincho",serif}
+h1,h2,h3{color:var(--fg);font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.h2{font-family:"Shippori Mincho",serif;font-size:clamp(36px,5vw,68px);letter-spacing:-.03em}
+.h2 em{font-style:normal;color:var(--fg-3)}
+.label{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);margin-bottom:22px}
+.label::before{content:"";width:22px;height:1px;background:currentColor}
+.sub{font-size:clamp(17px,1.5vw,19px);color:var(--fg-2);font-weight:300}
+
+.demo-bar{position:relative;z-index:60;background:#000;color:rgb(255 255 255/.65);font-size:13px;text-align:center;padding:9px 16px;line-height:1.4;border-bottom:1px solid var(--line)}
+.demo-bar b{color:#fff;font-weight:500}.demo-bar a{color:var(--accent-2);font-weight:500}
+
+/* buttons: hover changes light only */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font:500 15.5px/1 Outfit,sans-serif;letter-spacing:.01em;white-space:nowrap;transition:background-color .16s var(--ease),box-shadow .16s var(--ease),color .16s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-accent{color:#fff;background:linear-gradient(180deg,#F0573D,#D93A21);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),inset 0 -2px 0 rgb(0 0 0/.2),0 12px 30px -10px rgb(232 69 44/.7)}
+.btn-accent:hover{box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 -2px 0 rgb(0 0 0/.2),0 14px 40px -8px rgb(232 69 44/.95)}
+.btn-white{color:#0b0b0b;background:#fff}
+.btn-white:hover{background:#F2EEE7}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn-ghost:hover{background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(255 255 255/.35)}
+a:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;top:50px;left:50%;translate:-50% 0;z-index:50;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:rgb(12 17 14/.55);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -24px rgb(0 0 0/.8);transition:top .3s var(--ease)}
+.nav.stuck{top:12px}
+.brand{display:flex;align-items:baseline;gap:10px;color:#fff}
+.brand b{font-family:"Shippori Mincho",serif;font-weight:700;font-size:22px;letter-spacing:.14em}
+.brand span{font-family:"Shippori Mincho",serif;color:var(--accent);font-size:18px}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:9px 14px;border-radius:999px;font-size:14px;letter-spacing:.04em;color:var(--fg-2);transition:color .16s,background-color .16s}
+.nav-links a:hover{color:#fff;background:rgb(255 255 255/.06)}
+.nav .btn{padding:11px 18px;font-size:14px}
+@media (max-width:940px){.nav-links,.nav .btn-ghost{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:150px 0 70px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bg{position:absolute;inset:0;background:url(img/leaves.jpg) center/cover;opacity:.32;filter:saturate(.8)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,transparent,var(--bg) 85%),linear-gradient(180deg,rgb(7 10 8/.6),transparent 30%,var(--bg) 92%)}
+.lantern{position:absolute;left:50%;top:38%;width:900px;height:600px;translate:-50% -50%;background:radial-gradient(50% 50% at 50% 50%,rgb(232 69 44/.22),transparent 70%);filter:blur(30px);pointer-events:none}
+.kanji{position:absolute;right:4vw;top:130px;writing-mode:vertical-rl;font-family:"Shippori Mincho",serif;font-size:15px;letter-spacing:.5em;color:var(--fg-3);display:flex;gap:18px;align-items:center}
+.kanji b{font-size:44px;color:var(--accent);letter-spacing:0;font-weight:700}
+.name-hero{position:relative;display:grid;place-items:center;margin:0 auto}
+.name-hero>*{grid-area:1/1}
+.word{font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(110px,27vw,420px);line-height:.92;letter-spacing:.04em;color:#fff;padding-left:.04em;user-select:none}
+.word.outline{color:transparent;-webkit-text-stroke:1.5px rgb(255 255 255/.9);clip-path:inset(0 35% 0 35%)}
+.portrait{width:30%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 24px 24px;box-shadow:0 40px 80px -30px rgb(0 0 0/.9),0 0 0 1px var(--line-2);filter:saturate(1.05) contrast(1.05)}
+.hero-row{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:end;margin-top:28px}
+.hero-row .tag{max-width:330px}
+.hero-row .tag h1{font-family:"Shippori Mincho",serif;font-size:clamp(24px,2.4vw,32px);line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
+.hero-row .tag p{font-size:15.5px;font-weight:300}
+.hero-row .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hours{justify-self:end;text-align:right;font-size:14px;letter-spacing:.03em}
+.hours b{display:block;color:#fff;font-weight:500;font-size:15px;margin-bottom:4px}
+.hours .open{display:inline-flex;align-items:center;gap:8px;color:#9BE3A8;font-size:13px;margin-top:8px}
+.hours .open i{width:7px;height:7px;border-radius:50%;background:#56D46E;box-shadow:0 0 0 4px rgb(86 212 110/.18)}
+@media (max-width:900px){
+  .hero{padding:130px 0 50px;justify-content:center}
+  .kanji{display:none}
+  .portrait{width:46%}.word.outline{clip-path:inset(0 27% 0 27%)}
+  .hero-row{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .hours{justify-self:center;text-align:center}
+}
+
+/* marquee */
+.mq{padding:46px 0;overflow:hidden;border-block:1px solid var(--line)}
+.mq-track{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;align-items:center}
+.mq-track span{font-family:"Shippori Mincho",serif;font-size:clamp(46px,7vw,104px);color:#fff;white-space:nowrap;letter-spacing:-.02em;line-height:1}
+.mq-track span.o{color:transparent;-webkit-text-stroke:1px rgb(255 255 255/.5)}
+.mq-track i{width:clamp(30px,4vw,54px);height:clamp(30px,4vw,54px);border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 40px rgb(232 69 44/.5)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+.pad{padding:clamp(90px,12vw,170px) 0}
+.head{max-width:760px;margin-bottom:60px}
+.head .sub{margin-top:20px;max-width:560px}
+.fill-text{font-family:"Shippori Mincho",serif;font-size:clamp(30px,4.6vw,62px);line-height:1.22;letter-spacing:-.02em;max-width:1100px}
+.fill-text .line{background:linear-gradient(to right,#fff 50%,rgb(255 255 255/.14) 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.06em}
+.reduce .fill-text,.no-js .fill-text{color:#fff}
+.fill-wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,80px);align-items:start}
+.seal{width:96px;height:96px;border-radius:18px;background:var(--accent);display:grid;place-items:center;font-family:"Shippori Mincho",serif;font-size:56px;color:#fff;font-weight:700;rotate:-4deg;box-shadow:0 20px 40px -14px rgb(232 69 44/.6),inset 0 0 0 3px rgb(255 255 255/.15)}
+@media (max-width:700px){.fill-wrap{grid-template-columns:1fr}.seal{width:72px;height:72px;font-size:42px}}
+
+/* stacking experiences */
+.stack{display:flex;flex-direction:column;gap:24px}
+.exp{position:sticky;display:grid;grid-template-columns:1.1fr .9fr;border-radius:32px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 -20px 50px -30px rgb(0 0 0/.9);min-height:480px;transform-origin:50% 0}
+.exp:nth-child(1){top:100px}.exp:nth-child(2){top:116px;background:var(--card-2)}.exp:nth-child(3){top:132px;background:#1D150F}
+.exp .ph{position:relative;overflow:hidden}
+.exp .ph img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+.exp:hover .ph img{scale:1.04}
+.exp .tx{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.exp .num{font-family:"Shippori Mincho",serif;color:var(--accent-2);font-size:15px;letter-spacing:.2em}
+.exp h3{font-family:"Shippori Mincho",serif;font-size:clamp(32px,3.6vw,52px);letter-spacing:-.02em}
+.exp p{font-weight:300;font-size:18px;max-width:440px}
+.exp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.exp .chips span{font-size:13px;padding:7px 13px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg)}
+@media (max-width:860px){.exp{grid-template-columns:1fr;min-height:0}.exp .ph{height:260px}}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.m-card{position:relative;border-radius:24px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .3s,background-color .3s;isolation:isolate}
+.m-card::before{content:"";position:absolute;z-index:-1;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgb(232 69 44/.28),transparent 70%);opacity:0;transition:opacity .4s}
+.m-card:hover{box-shadow:inset 0 0 0 1px rgb(232 69 44/.5);background:var(--card-2)}
+.m-card:hover::before{opacity:1}
+.m-card .k{font-family:"Shippori Mincho",serif;font-size:46px;color:var(--fg-3);line-height:1;transition:color .3s}
+.m-card:hover .k{color:var(--accent)}
+.m-card h3{font-family:"Shippori Mincho",serif;font-size:26px}
+.m-card small{display:flex;align-items:center;gap:8px;color:var(--fg-3);font-size:14px;margin-top:6px}
+.m-card small svg{width:14px;height:14px}
+.menu-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.m-wide{display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s}
+.m-wide:hover{box-shadow:inset 0 0 0 1px rgb(232 69 44/.5)}
+.m-wide img{width:84px;height:84px;border-radius:16px;object-fit:cover;flex:none}
+.m-wide b{display:block;color:#fff;font-weight:500;font-size:18px}
+.m-wide span{font-size:14.5px;font-weight:300}
+.m-wide .go{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line-2);color:#fff;flex:none}
+.m-wide .go svg{width:16px;height:16px}
+@media (max-width:900px){.menu-grid{grid-template-columns:1fr 1fr}.menu-extra{grid-template-columns:1fr}}
+@media (max-width:480px){.m-card{min-height:170px;padding:20px}.m-wide img{width:64px;height:64px}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.gallery figure{position:relative;border-radius:24px;overflow:hidden;background:var(--card)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:scale 1s var(--ease)}
+.gallery figure:hover img{scale:1.05}
+.gallery figcaption{position:absolute;left:14px;bottom:14px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgb(0 0 0/.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+@media (max-width:860px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gallery figure{height:200px}.gallery figure:first-child{grid-column:span 2;grid-row:auto;height:280px}}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.book ol{list-style:none;display:grid;gap:18px;margin:30px 0 36px}
+.book li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.book li b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Shippori Mincho",serif;color:#fff;box-shadow:inset 0 0 0 1px var(--line-2);font-size:17px}
+.book li strong{display:block;color:#fff;font-weight:500;font-size:18px}
+.phone{width:310px;margin:0 auto;border-radius:46px;padding:10px;background:linear-gradient(160deg,#2a302c,#090b0a 45%,#1f2421);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.1),0 60px 100px -30px rgb(0 0 0/.9),0 0 120px -30px rgb(232 69 44/.35)}
+.screen{border-radius:37px;overflow:hidden;background:#0B141A;position:relative}
+.island{position:absolute;top:9px;left:50%;translate:-50% 0;width:90px;height:26px;border-radius:99px;background:#000;z-index:2}
+.wa-head{display:flex;align-items:center;gap:10px;padding:46px 14px 12px;background:#1F2C34;color:#fff}
+.wa-head .av{width:36px;height:36px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-family:"Shippori Mincho",serif;font-weight:700}
+.wa-head b{display:block;font-size:15px;font-weight:500}.wa-head small{font-size:12px;color:#8696A0}
+.chat{padding:14px 10px 18px;display:flex;flex-direction:column;gap:7px;min-height:380px;background:#0B141A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff' fill-opacity='.04'/%3E%3C/svg%3E")}
+.msg{max-width:84%;padding:7px 10px 5px;border-radius:10px;font-size:14px;line-height:1.38;color:#E9EDEF;opacity:0;translate:0 10px;transition:opacity .45s var(--ease),translate .45s var(--ease)}
+.msg.show{opacity:1;translate:0 0}
+.msg small{display:block;text-align:right;font-size:10.5px;color:#8696A0;margin-top:1px}
+.me{align-self:flex-end;background:#005C4B;border-top-right-radius:3px}
+.them{align-self:flex-start;background:#202C33;border-top-left-radius:3px}
+.conf{margin:4px 0 2px;padding:9px 10px;border-radius:8px;background:rgb(255 255 255/.05);font-size:12.5px;display:grid;gap:3px}
+.conf div{display:flex;justify-content:space-between;gap:10px;color:#8696A0}.conf div b{color:#E9EDEF;font-weight:500}
+@media (max-width:860px){.book{grid-template-columns:1fr}.phone{width:290px}}
+
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info .card{border-radius:24px;padding:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.info .card .t{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-3);margin-bottom:16px}
+.info .card h3{font-family:"Shippori Mincho",serif;font-size:26px;margin-bottom:10px}
+.info .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.info .row b{color:#fff;font-weight:500}
+.tickets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tickets span{font-size:13.5px;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);color:#fff}
+.mapmini{height:130px;border-radius:16px;margin-top:16px;position:relative;overflow:hidden;background:#0F1612;box-shadow:inset 0 0 0 1px var(--line)}
+.mapmini svg{position:absolute;inset:0;width:100%;height:100%}
+.mapmini .pin{position:absolute;left:58%;top:52%;translate:-50% -50%;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgb(232 69 44/.25),0 0 0 16px rgb(232 69 44/.1)}
+@media (max-width:900px){.info{grid-template-columns:1fr}}
+
+/* final */
+.final{position:relative;overflow:hidden;text-align:center;padding:clamp(120px,15vw,210px) 20px;border-top:1px solid var(--line)}
+.final .bgimg{position:absolute;inset:0;background:url(img/exterior.jpg) center/cover;opacity:.28}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 60%,rgb(232 69 44/.25),transparent 70%),linear-gradient(180deg,var(--bg),rgb(7 10 8/.5) 40%,var(--bg))}
+.final>*:not(.bgimg){position:relative;z-index:1}
+.final h2{font-family:"Shippori Mincho",serif;font-size:clamp(42px,6.4vw,96px);letter-spacing:-.03em}
+.final p{max-width:540px;margin:22px auto 38px}
+.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{padding:56px 0 36px;border-top:1px solid var(--line);overflow:hidden}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--fg-3)}
+.foot a{color:var(--accent-2)}
+.wordmark{font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(90px,24vw,360px);letter-spacing:.06em;line-height:.85;text-align:center;margin-top:40px;background:linear-gradient(180deg,rgb(255 255 255/.1),rgb(255 255 255/0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(#22B86A,#159452);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 14px 30px -8px rgb(29 170 97/.6);opacity:0;pointer-events:none;transition:opacity .3s,filter .16s}
+.fab.on{opacity:1;pointer-events:auto}.fab:hover{filter:brightness(1.1)}
+.fab svg{width:28px;height:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.msg{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+</svg>
+
+<div class="demo-bar"><b>Demo di restyling</b> · proposta non ufficiale per il Ristorante Niwa, realizzata da <a href="https://carlhost.com">CarlHost</a>. Testi e foto presi dal sito attuale.</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><b>NIWA</b><span>庭</span></a>
+  <div class="nav-links"><a href="#giardino">Il giardino</a><a href="#menu">Menù</a><a href="#galleria">Galleria</a><a href="#prenota">Prenota</a><a href="#info">Info</a></div>
+  <div style="display:flex;gap:8px">
+    <a class="btn btn-ghost order-link" href="#"><svg><use href="#i-bag"/></svg>Ordina online</a>
+    <a class="btn btn-accent wa-link" href="#"><svg><use href="#i-wa"/></svg>Prenota</a>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg" data-speed></div>
+  <div class="lantern"></div>
+  <div class="kanji" aria-hidden="true"><b>庭</b>NIWA · GIARDINO</div>
+  <div class="wrap">
+    <div class="name-hero" aria-label="Niwa">
+      <span class="word" aria-hidden="true">NIWA</span>
+      <img class="portrait" src="img/sushi-plate.jpg" alt="Piatto di sushi e sashimi del Ristorante Niwa">
+      <span class="word outline" aria-hidden="true">NIWA</span>
+    </div>
+    <div class="hero-row">
+      <div class="tag" data-fade>
+        <h1>Un giardino dove sfuggire al caos della città.</h1>
+        <p>Cucina giapponese di alto livello a Cologno Monzese, tra il verde e luci soffuse.</p>
+      </div>
+      <div class="cta" data-fade>
+        <a class="btn btn-accent wa-link" href="#"><svg><use href="#i-wa"/></svg>Prenota su WhatsApp</a>
+        <a class="btn btn-white" href="#menu">Scopri il menù</a>
+      </div>
+      <div class="hours" data-fade><b>Aperti tutti i giorni</b>12:00 – 14:45 · 19:00 – 23:30<br>Via Europa 47, Cologno Monzese<span class="open" id="open"><i></i>Aperto ora</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-track" id="mq"><span>Sushi</span><i></i><span class="o">Giardino</span><i></i><span>Take away</span><i></i><span class="o">Menù su misura</span><i></i><span>Spazi ampi</span><i></i></div></div>
+
+<section class="pad" id="giardino">
+  <div class="wrap fill-wrap">
+    <div class="seal" aria-hidden="true">庭</div>
+    <div>
+      <p class="label">Niwa significa giardino</p>
+      <p class="fill-text">Un ambiente dove il verde fa da padrone. Piatti semplici, preparati con gusto e precisione dalle mani sapienti del nostro sushiman. Un'attenzione alla qualità quasi maniacale.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label">L'esperienza</p>
+      <h2 class="h2">Pranzo, cena, eventi. <em>O a casa tua.</em></h2>
+    </div>
+    <div class="stack">
+      <article class="exp">
+        <div class="ph"><img src="img/interior2.jpg" alt="La sala del Ristorante Niwa" loading="lazy"></div>
+        <div class="tx"><span class="num">一 · 01</span><h3>Spazi ampi</h3><p>Un clima conviviale e riposante, con luci soffuse e avvolgenti. Ideale per una cena a due o una tavolata tra amici.</p><div class="chips"><span>Luci soffuse</span><span>Giardino interno</span><span>Gruppi</span></div></div>
+      </article>
+      <article class="exp">
+        <div class="ph"><img src="img/buffet.jpg" alt="Buffet di sushi per un evento" loading="lazy"></div>
+        <div class="tx"><span class="num">二 · 02</span><h3>Menù su misura</h3><p>Compleanni, cene aziendali, feste: costruiamo con te il menù giusto per l'occasione. E per le feste c'è il menù speciale.</p><div class="chips"><span>Eventi</span><span>Cene aziendali</span><span>Menù speciale feste</span></div></div>
+      </article>
+      <article class="exp">
+        <div class="ph"><img src="img/rolls.jpg" alt="Uramaki da asporto" loading="lazy"></div>
+        <div class="tx"><span class="num">三 · 03</span><h3>Take away</h3><p>La stessa cucina, a casa tua. Ordina online e ritira quando vuoi, oppure scrivici su WhatsApp.</p><div class="chips"><span>Ordine online</span><span>Menù asporto</span></div><a class="btn btn-white order-link" href="#" style="align-self:flex-start;margin-top:10px"><svg><use href="#i-bag"/></svg>Ordina online</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label">Menù</p>
+      <h2 class="h2">Scegli il momento. <em>Al resto pensa il sushiman.</em></h2>
+    </div>
+    <div class="menu-grid" data-reveal>
+      <a class="m-card menu-link" href="#"><span class="k">昼</span><div><h3>Pranzo</h3><small>12:00 – 14:45 <svg><use href="#i-arrow"/></svg></small></div></a>
+      <a class="m-card menu-link" href="#"><span class="k">夜</span><div><h3>Cena</h3><small>19:00 – 23:30 <svg><use href="#i-arrow"/></svg></small></div></a>
+      <a class="m-card menu-link" href="#"><span class="k">持</span><div><h3>Asporto</h3><small>Da ritirare <svg><use href="#i-arrow"/></svg></small></div></a>
+      <a class="m-card menu-link" href="#"><span class="k">酒</span><div><h3>Bevande</h3><small>Vini, birre, sake <svg><use href="#i-arrow"/></svg></small></div></a>
+    </div>
+    <div class="menu-extra" data-reveal>
+      <a class="m-wide" href="https://www.giardinoniwa.it/common/assets/themes/menu-speciale.pdf" target="_blank" rel="noopener"><img src="img/dessert.png" alt="" loading="lazy"><div><b>Menù speciale feste</b><span>Le proposte per le festività</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="m-wide order-link" href="#"><img src="img/sushi-dark.png" alt="" loading="lazy"><div><b>Ordina online</b><span>Scegli, paga e ritira</span></div><span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="galleria" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="label">Galleria</p>
+      <h2 class="h2">Il verde, le luci, <em>la cucina.</em></h2>
+    </div>
+    <div class="gallery" data-reveal>
+      <figure><img src="img/exterior.jpg" alt="Il Ristorante Niwa di sera" loading="lazy"><figcaption>Via Europa 47, di sera</figcaption></figure>
+      <figure><img src="img/interior1.jpg" alt="Sala interna" loading="lazy"><figcaption>La sala</figcaption></figure>
+      <figure><img src="img/sushi-dark.png" alt="Sushi" loading="lazy"></figure>
+      <figure><img src="img/dessert.png" alt="Dolce" loading="lazy"></figure>
+      <figure><img src="img/rolls.jpg" alt="Uramaki" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="prenota" style="padding-top:0">
+  <div class="wrap book">
+    <div data-reveal>
+      <p class="label">Prenota</p>
+      <h2 class="h2">Il tuo tavolo, <em>in un messaggio.</em></h2>
+      <ol>
+        <li><b>1</b><div><strong>Scrivici su WhatsApp</strong>Giorno, ora e numero di persone.</div></li>
+        <li><b>2</b><div><strong>Ti confermiamo il tavolo</strong>Direttamente in chat, senza app da scaricare.</div></li>
+        <li><b>3</b><div><strong>Vieni a trovarci</strong>Il giardino ti aspetta.</div></li>
+      </ol>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-accent wa-link" href="#"><svg><use href="#i-wa"/></svg>Prenota su WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+390294152023"><svg><use href="#i-phone"/></svg>02 9415 2023</a>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="island"></div>
+        <div class="wa-head"><span class="av">庭</span><div><b>Ristorante Niwa</b><small>Account aziendale</small></div></div>
+        <div class="chat" id="chat">
+          <div class="msg me">Ciao! Avete un tavolo per 4 stasera alle 20:30?<small>18:02</small></div>
+          <div class="msg them">Buonasera! Sì, ecco la prenotazione:
+            <div class="conf"><div>Data<b>Stasera</b></div><div>Ora<b>20:30</b></div><div>Persone<b>4</b></div></div><small>18:04</small></div>
+          <div class="msg me">Perfetto, grazie!<small>18:04</small></div>
+          <div class="msg them">A stasera 🌿<small>18:05</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="info" style="padding-top:0">
+  <div class="wrap">
+    <div class="info" data-reveal>
+      <div class="card"><p class="t">Orari</p><h3>Aperti tutti i giorni</h3><div class="row"><span>Pranzo</span><b>12:00 – 14:45</b></div><div class="row"><span>Cena</span><b>19:00 – 23:30</b></div></div>
+      <div class="card"><p class="t">Dove siamo</p><h3>Via Europa 47</h3><span>Cologno Monzese (MI)</span>
+        <a class="mapmini" href="https://maps.google.com/?q=Via+Europa+47+Cologno+Monzese" target="_blank" rel="noopener" aria-label="Apri in Google Maps"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><g stroke="rgb(255 255 255/.08)" stroke-width="1" fill="none"><path d="M0 30h300M0 70h300M0 105h300M50 0v130M120 0v130M220 0v130"/></g><path d="M-10 80C60 60 120 90 180 66S270 40 320 52" stroke="rgb(255 255 255/.18)" stroke-width="6" fill="none"/><path d="M175 -10 168 140" stroke="rgb(255 255 255/.14)" stroke-width="4"/></svg><span class="pin"></span></a></div>
+      <div class="card"><p class="t">Pagamenti</p><h3>Accettiamo i ticket</h3><span>Paga anche con i buoni pasto.</span><div class="tickets"><span>Pellegrini Card</span><span>Ticket Restaurant Edenred</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="bgimg"></div>
+  <p class="label" style="justify-content:center">Ti aspettiamo</p>
+  <h2 data-reveal>Stasera, in giardino.</h2>
+  <p class="sub">Prenota il tuo tavolo in un messaggio o ordina il tuo sushi da asporto.</p>
+  <div class="cta">
+    <a class="btn btn-accent wa-link" href="#"><svg><use href="#i-wa"/></svg>Prenota su WhatsApp</a>
+    <a class="btn btn-white order-link" href="#"><svg><use href="#i-bag"/></svg>Ordina online</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot"><span>© Niwa Srls · Via Europa 47, Cologno Monzese · Tel. 02 9415 2023</span><span>Demo di restyling non ufficiale, realizzata da <a href="https://carlhost.com">CarlHost</a></span></div>
+  <div class="wordmark" aria-hidden="true">NIWA</div>
+</footer>
+
+<a class="fab wa-link" id="fab" href="#" aria-label="Prenota su WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+const wa = "https://wa.me/393778230934?text=" + encodeURIComponent("Buongiorno, vorrei prenotare un tavolo.");
+const order = "https://www.restaurantlogin.com/ordering/restaurant/menu?restaurant_uid=f4754608-4901-4461-815b-c9f9906f34a7";
+const menu = "https://www.jiayi.it/niwa/menu.html";
+const ext = (sel, url) => document.querySelectorAll(sel).forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+ext(".wa-link", wa); ext(".order-link", order); ext(".menu-link", menu);
+const mq = document.getElementById("mq"); mq.innerHTML += mq.innerHTML;
+const nav = document.getElementById("nav"), fab = document.getElementById("fab");
+const onScroll = () => { nav.classList.toggle("stuck", scrollY > 30); fab.classList.toggle("on", scrollY > innerHeight * .8); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// "Aperto ora" from the real opening hours (Europe/Rome)
+(() => {
+  const el = document.getElementById("open");
+  const p = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+  const m = +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value;
+  const open = (m >= 720 && m < 885) || (m >= 1140 && m < 1410);
+  if (!open) { el.lastChild.textContent = m < 720 ? "Apriamo alle 12:00" : m < 1140 ? "Riapriamo alle 19:00" : "Apriamo domani alle 12:00"; el.style.color = "rgb(255 255 255/.6)"; el.querySelector("i").style.background = "#E8452C"; el.querySelector("i").style.boxShadow = "0 0 0 4px rgb(232 69 44/.2)"; }
+})();
+
+// WhatsApp chat plays when visible
+const msgs = [...document.querySelectorAll("#chat .msg")];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) msgs.forEach(m => m.classList.add("show"));
+else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { msgs.forEach((m, i) => setTimeout(() => m.classList.add("show"), 300 + i * 1100)); io.disconnect(); } }, { threshold: .4 }).observe(document.getElementById("chat"));
+
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  document.fonts.ready.then(() => {
+    gsap.matchMedia().add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width:769px)" }, ctx => {
+      const { motion, desktop } = ctx.conditions;
+      if (!motion) { document.documentElement.classList.add("reduce"); return; }
+      if (desktop && window.Lenis) {
+        const lenis = new Lenis({ lerp: .1, smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = document.querySelector(a.getAttribute("href")); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); } }));
+      }
+      gsap.from(".word", { yPercent: 18, opacity: 0, duration: 1.4, ease: "expo.out", stagger: .05, delay: .1 });
+      gsap.from(".portrait", { y: 60, scale: .94, opacity: 0, duration: 1.4, ease: "power3.out", delay: .3 });
+      gsap.from(".hero [data-fade]", { y: 24, opacity: 0, duration: .9, ease: "power3.out", stagger: .1, delay: .7 });
+      gsap.to(".hero-bg", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      gsap.to(".portrait", { yPercent: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      gsap.utils.toArray("[data-reveal]").forEach(g => gsap.from(g.children, { y: 40, opacity: 0, duration: .9, ease: "power3.out", stagger: .08, scrollTrigger: { trigger: g, start: "top 84%" } }));
+      gsap.utils.toArray(".fill-text").forEach(el => SplitText.create(el, { type: "lines", linesClass: "line", autoSplit: true, onSplit: self => {
+        const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 40%", scrub: .5 } });
+        self.lines.forEach(l => tl.to(l, { backgroundPosition: "0% 0", duration: 1 })); return tl; } }));
+      gsap.utils.toArray(".exp").forEach((c, i, all) => { if (i === all.length - 1) return;
+        gsap.fromTo(c, { scale: 1, filter: "brightness(1)" }, { scale: .95, filter: "brightness(.7)", ease: "none", scrollTrigger: { trigger: all[i + 1], start: "top 85%", end: "top 20%", scrub: true } }); });
+    });
+  });
+} else document.documentElement.classList.add("no-js");
+</script>
+</body>
+</html>
